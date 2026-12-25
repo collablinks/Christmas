@@ -138,8 +138,8 @@ function name(){
 name();addEventListener('hashchange',name);
 
 /* ---------- one continuous piece of music, and nothing over it ---------- */
-const LOOP=44.3478231;let ac,out,buf,src,want=false,sound=true;
-const got=fetch('a/music.mp3').then(r=>r.arrayBuffer()).catch(()=>null);
+const LOOP=44.3478231,VOL=.24;let ac,out,buf,src,want=false,sound=true;
+const got=fetch('a/music.mp3?v=2').then(r=>r.arrayBuffer()).catch(()=>null);
 function level(v,s=.4){if(!out)return;const t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(v,t+s)}
 async function music(on){
   try{
@@ -149,7 +149,7 @@ async function music(on){
     if(ac.state!=='running')ac.resume();
     if(!buf){const d=await got;if(!d)return;buf=await new Promise((y,n)=>ac.decodeAudioData(d.slice(0),y,n))}
     if(!want||src)return;
-    src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=.30;src.loopEnd=.30+LOOP;src.connect(out);src.start(0,.30);level(sound?1:0,.25);
+    src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=.30;src.loopEnd=.30+LOOP;src.connect(out);src.start(0,.30);level(sound?VOL:0,2.2);
   }catch(e){}
 }
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
@@ -219,7 +219,7 @@ $('tap').onclick=()=>{
 };
 $('play').onclick=()=>{clear();$('balls').className='';[...$('balls').children].forEach(b=>b.className='');go('play');place();say('Pick one bauble for your wish');clip('wish',{loop:true,soft:true}).catch(()=>{})};
 $('again').onclick=()=>{clear();go('open');clip('glow',{loop:true,soft:true}).catch(()=>{})};
-$('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);level(sound?1:0,.2)};
+$('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);level(sound?VOL:0,.3)};
 [...$('balls').children].forEach((b,i)=>b.onclick=()=>{ // one person, one wish
   if(B.dataset.s!=='play'||$('balls').className)return;
   $('balls').className='done';b.className='pick';say('Your wish: '+wish[i].toLowerCase());const [x,y]=spot(AT[i]);burst(x,y,70,420);after(3300,finale);
