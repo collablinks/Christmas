@@ -138,8 +138,8 @@ function name(){
 name();addEventListener('hashchange',name);
 
 /* ---------- one continuous piece of music, and nothing over it ---------- */
-const LOOP=44.3478231,VOL=.24;let ac,out,buf,src,want=false,sound=true;
-const got=fetch('a/music.mp3?v=2').then(r=>r.arrayBuffer()).catch(()=>null);
+const LOOP=44.3478231,VOL=.20;let ac,out,buf,src,want=false,sound=true;
+const got=fetch('a/music.mp3?v=3').then(r=>r.arrayBuffer()).catch(()=>null);
 function level(v,s=.4){if(!out)return;const t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(v,t+s)}
 async function music(on){
   try{
